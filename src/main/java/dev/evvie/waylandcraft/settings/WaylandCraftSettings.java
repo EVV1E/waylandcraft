@@ -22,18 +22,21 @@ public class WaylandCraftSettings {
 	boolean focusOnHover = false;
 	String terminalChoice = "";
 	boolean detachCursor = false;
+	boolean giveItems = true;
 	
 	/* This is where the field names go to avoid typos */
 	public static final String PIXELS_PER_BLOCK = "pixelsPerBlock";
 	public static final String FOCUS_ON_HOVER = "focusOnHover";
 	public static final String TERMINAL_CHOICE = "terminalChoice";
 	public static final String DETACH_CURSOR = "detachCursor";
+	public static final String GIVE_ITEMS = "giveItems";
 	
 	public static final String[] SETTINGS = new String[] {
 			PIXELS_PER_BLOCK,
 			FOCUS_ON_HOVER,
 			TERMINAL_CHOICE,
-			DETACH_CURSOR
+			DETACH_CURSOR,
+			GIVE_ITEMS,
 	};
 	
 	/* This is where the getters go */
@@ -52,6 +55,10 @@ public class WaylandCraftSettings {
 	
 	public boolean getDetachCursor() {
 		return detachCursor;
+	}
+	
+	public boolean getGiveItems() {
+		return giveItems;
 	}
 	
 	/* Methods to modifiy settings by name */

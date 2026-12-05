@@ -26,6 +26,7 @@ public class WindowItemManager implements WindowItemInteractionProvider, ClientT
 	
 	public void giveItemsIfMissing(WLCToplevel... toplevels) {
 		if(toplevels.length < 1) return;
+		if(!WaylandCraft.instance.settings.getGiveItems()) return;
 		
 		long[] handles = new long[toplevels.length];
 		for(int i = 0; i < toplevels.length; i++) handles[i] = toplevels[i].getHandle();
