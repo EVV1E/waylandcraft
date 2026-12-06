@@ -28,6 +28,8 @@ import dev.evvie.waylandcraft.grabs.MoveGrab;
 import dev.evvie.waylandcraft.grabs.PointerGrabMap;
 import dev.evvie.waylandcraft.grabs.PointerGrabMap.ImplicitGrab;
 import dev.evvie.waylandcraft.grabs.ResizeGrab;
+import dev.evvie.waylandcraft.grabs.ResizeGrab.ResizeEdges;
+import dev.evvie.waylandcraft.grabs.WindowGrab;
 import dev.evvie.waylandcraft.gui.AppLauncherScreen;
 import dev.evvie.waylandcraft.gui.WaylandHudRenderer;
 import dev.evvie.waylandcraft.gui.WindowManagerScreen;
@@ -578,6 +580,22 @@ public class WaylandCraft implements ClientModInitializer {
 		}
 		
 		if(pointerGrabs.isExclusiveGrabActive()) return true;
+		
+		if(hoveredDisplay != null && !pointerGrabs.isImplicitActive() && action == 1 && (modifiers & GLFW.GLFW_MOD_ALT) != 0) {
+			if(button == GLFW.GLFW_MOUSE_BUTTON_LEFT) {
+				WindowGrab grab = new WindowGrab(hoveredDisplay.target, button);
+				grab.supressFirstAltPress();
+				pointerGrabs.startExclusive(grab);
+			}
+			else if(button == GLFW.GLFW_MOUSE_BUTTON_RIGHT) {
+				ResizeEdges edges = hoveredDisplay.target.resizeEdgesForGeometryLocal(hoveredDisplay.geometryLocal);
+				ResizeGrab grab = new ResizeGrab(button, hoveredDisplay.target, hoveredDisplay.surfaceLocalOrigin, edges);
+				grab.setOverrideCursor();
+				pointerGrabs.startExclusive(grab);
+			}
+			
+			return true;
+		}
 		
 		// Handle implicit pointer grab button presses
 		if(action == 1) {
